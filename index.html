@@ -681,6 +681,25 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 .logo-coin:hover .logo-coin-inner{animation-play-state:paused}
 @media(max-width:768px){.cinematic-nav .logo-coin{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.logo-coin-inner{animation-duration:14s}.logo-coin-face::after{animation:none}}
+
+/* Brand text: both names, compact */
+.cinematic-logo-name{font-size:1.35rem!important;white-space:nowrap}
+.cinematic-logo-pm{font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:1.2px;color:#D4A017;white-space:nowrap;margin-top:0.1rem}
+.cinematic-logo-pm span{color:#1B4332}
+.cinematic-logo-sub{font-size:0.62rem!important;margin-top:0.15rem}
+@media(max-width:768px){
+  .cinematic-logo{gap:0.6rem}
+  .cinematic-logo-name{font-size:1.15rem!important}
+  .cinematic-logo-pm{font-size:0.66rem;letter-spacing:0.8px}
+  .cinematic-logo-sub{font-size:0.55rem!important;letter-spacing:1.2px}
+  .cinematic-nav .logo-coin{width:72px!important;height:72px!important}
+}
+@media(max-width:360px){.cinematic-logo-name{font-size:1rem!important}.cinematic-logo-pm{font-size:0.6rem}}
+/* iOS Safari: stop back face bleeding through during flip */
+.logo-coin-face,.logo-coin-face img{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.logo-coin-front{-webkit-transform:rotateY(0deg) translateZ(1px);transform:rotateY(0deg) translateZ(1px)}
+.logo-coin-back{-webkit-transform:rotateY(180deg) translateZ(1px);transform:rotateY(180deg) translateZ(1px)}
+.logo-coin-face{-webkit-mask-image:-webkit-radial-gradient(white,black)}
 </style>
 </head>
 <body>
@@ -720,6 +739,7 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
       </div>
       <div class="cinematic-logo-text">
         <div class="cinematic-logo-name"><span class="nizhal">NIZHAL</span> <span class="promoters">PROMOTERS</span></div>
+        <div class="cinematic-logo-pm">&amp; <span>PROPERTY MANAGEMENT</span></div>
         <div class="cinematic-logo-sub">Legacy &amp; Future</div>
       </div>
     </a>
