@@ -476,6 +476,56 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
   .card-actions{order:2;margin-left:auto}
   .card-site-location{order:3;flex:1 1 100%;flex-direction:row!important;justify-content:flex-start;gap:0.35rem!important}
 }
+
+/* ===== NIZHAL PROPERTY MANAGEMENT ===== */
+.nav-new{display:inline-block;margin-left:0.3rem;padding:0.05rem 0.4rem;border-radius:999px;background:var(--gold);color:var(--forest);font-size:0.6rem;font-weight:700;letter-spacing:0.5px;vertical-align:middle}
+.pm-ribbon{max-width:1200px;margin:1.25rem auto 0;padding:0 1.5rem}
+.pm-ribbon a{display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap;text-decoration:none;background:linear-gradient(110deg,var(--forest) 0%,var(--forest-mid) 100%);color:#fff;border-radius:14px;padding:0.75rem 1.1rem;box-shadow:var(--card-shadow);border:1px solid rgba(212,160,23,0.35);transition:transform 0.2s,box-shadow 0.2s}
+.pm-ribbon a:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-hover)}
+.pm-ribbon img{width:46px;height:46px;border-radius:50%;background:#fff;flex-shrink:0}
+.pm-ribbon-tag{background:var(--gold);color:var(--forest);font-weight:700;font-size:0.7rem;letter-spacing:1.5px;padding:0.25rem 0.6rem;border-radius:999px;animation:pmPulse 2s ease-in-out infinite}
+@keyframes pmPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,192,64,0.6)}50%{box-shadow:0 0 0 7px rgba(240,192,64,0)}}
+.pm-ribbon-text{flex:1;min-width:200px;font-size:0.95rem;line-height:1.35}
+.pm-ribbon-text strong{font-family:'Playfair Display',serif;letter-spacing:0.3px}
+.pm-ribbon-text span{display:block;color:var(--mint);font-size:0.82rem}
+.pm-ribbon-go{color:var(--gold-light);font-weight:600;font-size:0.88rem;white-space:nowrap}
+
+.pm-section{position:relative;background:radial-gradient(ellipse at top right,rgba(212,160,23,0.14),transparent 55%),linear-gradient(160deg,var(--forest) 0%,#14342a 100%);color:#fff;padding:4.5rem 1.5rem;overflow:hidden;scroll-margin-top:1rem}
+.pm-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.pm-hero{display:grid;grid-template-columns:260px 1fr;gap:3rem;align-items:center;margin-bottom:3rem}
+.pm-logo{width:260px;height:260px;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 6px rgba(212,160,23,0.25),0 20px 50px rgba(0,0,0,0.35)}
+.pm-logo img{width:100%;height:100%;border-radius:50%;display:block}
+.pm-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.5);color:var(--gold-light);font-size:0.75rem;font-weight:700;letter-spacing:2.5px;padding:0.4rem 0.9rem;border-radius:999px;margin-bottom:1rem}
+.pm-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:0.75rem}
+.pm-title span{color:var(--gold-light)}
+.pm-tagline{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.35rem,2.6vw,1.8rem);color:var(--mint);margin-bottom:1.1rem}
+.pm-lead{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,0.85);max-width:640px}
+.pm-lead + .pm-lead{margin-top:0.75rem}
+.pm-lead strong{color:#fff}
+.pm-sub{font-size:0.8rem;font-weight:700;letter-spacing:2.5px;color:var(--gold-light);text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.75rem}
+.pm-sub::after{content:'';flex:1;height:1px;background:rgba(212,160,23,0.35)}
+.pm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:2.75rem}
+.pm-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:transform 0.25s,background 0.25s,border-color 0.25s}
+.pm-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.1);border-color:rgba(212,160,23,0.55)}
+.pm-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--forest);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.pm-card h3{font-size:1.02rem;font-weight:600;line-height:1.35;margin-top:0.15rem}
+.pm-bottom{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;background:rgba(0,0,0,0.18);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:1.5rem 1.75rem}
+.pm-area{display:flex;gap:1rem;align-items:center}
+.pm-area > i{font-size:1.6rem;color:var(--gold-light)}
+.pm-area-lbl{font-size:0.72rem;letter-spacing:2px;color:var(--mint);font-weight:700;text-transform:uppercase}
+.pm-area-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700}
+.pm-nri{display:inline-flex;align-items:center;gap:0.45rem;margin-top:0.45rem;font-size:0.88rem;color:rgba(255,255,255,0.85)}
+.pm-nri i{color:var(--gold-light)}
+.pm-ctas{display:flex;gap:0.75rem;flex-wrap:wrap}
+.pm-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 1.4rem;border-radius:999px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s}
+.pm-btn:hover{transform:translateY(-2px)}
+.pm-btn-wa{background:#25D366;color:#fff;box-shadow:0 8px 20px rgba(37,211,102,0.3)}
+.pm-btn-call{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--forest)}
+.pm-unit{text-align:center;margin-top:2.25rem;font-size:0.85rem;letter-spacing:1.5px;color:rgba(255,255,255,0.6);text-transform:uppercase}
+.pm-unit strong{color:var(--gold-light);font-weight:700}
+@media(max-width:900px){.pm-grid{grid-template-columns:repeat(2,1fr)}.pm-hero{grid-template-columns:1fr;text-align:center;gap:1.75rem}.pm-logo{margin:0 auto;width:200px;height:200px}.pm-lead{margin-left:auto;margin-right:auto}.pm-bottom{grid-template-columns:1fr}}
+@media(max-width:600px){.pm-section{padding:3.25rem 1.1rem}.pm-grid{grid-template-columns:1fr}.pm-card{padding:1.1rem}.pm-ctas .pm-btn{flex:1;justify-content:center}.pm-ribbon-go{width:100%}}
+@media(prefers-reduced-motion:reduce){.pm-ribbon-tag{animation:none}}
 </style>
 </head>
 <body>
@@ -518,6 +568,7 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
     <div class="cinematic-nav-links">
       <a href="#" class="cinematic-nav-link active">Home</a>
       <a href="#listings" class="cinematic-nav-link">Listings</a>
+      <a href="#property-management" class="cinematic-nav-link">Property Care<span class="nav-new">NEW</span></a>
       <a href="#contact" class="cinematic-nav-link">About</a>
       <a href="#contact" class="cinematic-nav-link">Contact</a>
       <a href="admin.html" class="cinematic-nav-cta">Admin Panel</a>
@@ -545,6 +596,17 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
   <div class="stat-item stat-enter" style="animation-delay:80ms"><div class="stat-num" id="statLand">0</div><div class="stat-lbl">Total Land</div></div>
   <div class="stat-item stat-enter" style="animation-delay:160ms"><div class="stat-num" id="statHouse">0</div><div class="stat-lbl">Total Houses</div></div>
   <div class="stat-item stat-enter" style="animation-delay:240ms"><div class="stat-num" id="statToday">0</div><div class="stat-lbl">Added Today</div></div>
+</div>
+
+
+<!-- NOW INTRODUCING RIBBON -->
+<div class="pm-ribbon">
+  <a href="#property-management" aria-label="Now introducing Nizhal Property Management">
+    <img src="property-management-logo.webp" alt="" width="46" height="46">
+    <span class="pm-ribbon-tag">NOW INTRODUCING</span>
+    <span class="pm-ribbon-text"><strong>Nizhal Property Management</strong><span>Your Property. Our Care. Wherever You Are.</span></span>
+    <span class="pm-ribbon-go">Learn more <i class="fas fa-arrow-right"></i></span>
+  </a>
 </div>
 
 <!-- SEARCH BAR -->
@@ -602,6 +664,55 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
   <div class="pagination" id="pagination"></div>
 </div>
 
+
+<!-- ===== NIZHAL PROPERTY MANAGEMENT ===== -->
+<section class="pm-section" id="property-management">
+  <div class="pm-inner">
+    <div class="pm-hero">
+      <div class="pm-logo" data-aos="zoom-in">
+        <picture>
+          <source srcset="property-management-logo.webp" type="image/webp">
+          <img src="property-management-logo.jpg" alt="Nizhal Property Management – A Unit of Nizhal Promoters" width="260" height="260" loading="lazy">
+        </picture>
+      </div>
+      <div data-aos="fade-up">
+        <div class="pm-eyebrow"><i class="fas fa-star"></i> NOW INTRODUCING</div>
+        <h2 class="pm-title">Nizhal <span>Property Management</span></h2>
+        <p class="pm-tagline">Your Property. Our Care. Wherever You Are.</p>
+        <p class="pm-lead">Own a property in <strong>Kumbakonam or surrounding areas</strong> but live elsewhere? We make property ownership easier with reliable inspection, maintenance and management support.</p>
+        <p class="pm-lead">Whether you own <strong>vacant land, a house, villa or rental property</strong>, our team helps you keep your property safe, maintained and monitored.</p>
+      </div>
+    </div>
+
+    <div class="pm-sub">Our Services</div>
+    <div class="pm-grid">
+      <div class="pm-card" data-aos="fade-up"><div class="pm-icon"><i class="fas fa-map-location-dot"></i></div><h3>Vacant Land Inspection &amp; Care</h3></div>
+      <div class="pm-card" data-aos="fade-up" data-aos-delay="60"><div class="pm-icon"><i class="fas fa-house-chimney"></i></div><h3>Home &amp; Villa Maintenance</h3></div>
+      <div class="pm-card" data-aos="fade-up" data-aos-delay="120"><div class="pm-icon"><i class="fas fa-clipboard-check"></i></div><h3>Monthly Property Inspection Reports</h3></div>
+      <div class="pm-card" data-aos="fade-up"><div class="pm-icon"><i class="fas fa-key"></i></div><h3>Rental Property Management</h3></div>
+      <div class="pm-card" data-aos="fade-up" data-aos-delay="60"><div class="pm-icon"><i class="fas fa-file-invoice"></i></div><h3>Utility Bill &amp; Documentation Coordination</h3></div>
+      <div class="pm-card" data-aos="fade-up" data-aos-delay="120"><div class="pm-icon"><i class="fas fa-screwdriver-wrench"></i></div><h3>Maintenance &amp; Repair Coordination</h3></div>
+    </div>
+
+    <div class="pm-bottom" data-aos="fade-up">
+      <div class="pm-area">
+        <i class="fas fa-location-dot"></i>
+        <div>
+          <div class="pm-area-lbl">Service Area</div>
+          <div class="pm-area-val">Kumbakonam &amp; Surrounding Areas</div>
+          <div class="pm-nri"><i class="fas fa-plane"></i> Especially designed for NRI and out-of-town property owners.</div>
+        </div>
+      </div>
+      <div class="pm-ctas">
+        <a class="pm-btn pm-btn-wa" href="https://wa.me/917845840648?text=Hello%20Nizhal%20Property%20Management%2C%20I%20own%20a%20property%20in/near%20Kumbakonam%20and%20would%20like%20to%20know%20about%20your%20property%20inspection%20%26%20management%20services." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Enquire on WhatsApp</a>
+        <a class="pm-btn pm-btn-call" href="tel:+919884940648"><i class="fas fa-phone"></i> Call Us</a>
+      </div>
+    </div>
+
+    <div class="pm-unit"><strong>Nizhal Property Management</strong> · A Unit of Nizhal Promoters</div>
+  </div>
+</section>
+
 <!-- PROPERTY DETAIL MODAL -->
 <div class="modal-overlay" id="detailModal" onclick="closeDetailOnOverlay(event)">
   <div class="modal">
@@ -639,6 +750,7 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
         <li><a href="#"><i class="fas fa-store" style="margin-right:0.4rem;font-size:0.8rem"></i>Commercial Plots</a></li>
         <li><a href="#"><i class="fas fa-tractor" style="margin-right:0.4rem;font-size:0.8rem"></i>Agricultural Land</a></li>
         <li><a href="#"><i class="fas fa-industry" style="margin-right:0.4rem;font-size:0.8rem"></i>Built Houses</a></li>
+        <li><a href="#property-management"><i class="fas fa-shield-halved" style="margin-right:0.4rem;font-size:0.8rem"></i>Property Management <span class="nav-new">NEW</span></a></li>
       </ul>
     </div>
     <div class="footer-contact">
