@@ -160,6 +160,11 @@
 <meta name="twitter:description" id="twDesc"       content="Nizhal Promoters, also searched as Nilal Promoters. Browse premium plots and land for sale in Kumbakonam.">
 <meta name="twitter:image"      id="twImage"       content="">
 
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -590,10 +595,20 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 .fab-facebook{background:#1877F2;animation-delay:0.2s}
 @keyframes fabIn{to{opacity:1;transform:translateY(0) scale(1)}}
 @-webkit-keyframes fabIn{to{opacity:1;-webkit-transform:translateY(0) scale(1)}}
+.fab-toggle{display:none;border:none;cursor:pointer;background:rgba(27,67,50,0.92);color:#fff;-webkit-tap-highlight-color:transparent}
+.fab-toggle i{transition:transform 0.25s ease}
 @media(max-width:768px){
-  .fab-container{bottom:1.25rem;left:0.85rem;gap:0.55rem}
-  .fab-item{width:44px;height:44px;font-size:1.15rem}
-  .fab-call{width:50px;height:50px;font-size:1.3rem}
+  /* Mobile: only WhatsApp + Call + a "more" toggle; socials expand on tap so the stack never covers text */
+  .fab-container{bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:0.75rem;gap:0.5rem}
+  .fab-item{width:46px;height:46px;font-size:1.2rem}
+  .fab-whatsapp{order:1;width:52px;height:52px;font-size:1.45rem}
+  .fab-call{order:2;width:46px;height:46px;font-size:1.15rem}
+  .fab-toggle{display:flex;order:3;width:38px;height:38px;font-size:0.95rem;margin-left:4px}
+  .fab-youtube{order:4}.fab-instagram{order:5}.fab-facebook{order:6}
+  .fab-youtube,.fab-instagram,.fab-facebook{display:none;margin-left:-4px}
+  .fab-container.open .fab-youtube,.fab-container.open .fab-instagram,.fab-container.open .fab-facebook{display:flex;animation:fabIn 0.25s ease forwards}
+  .fab-container.open .fab-toggle i{transform:rotate(45deg)}
+  body.modal-open .fab-container{display:none}
 }
 
 @media(max-width:768px){
@@ -662,7 +677,11 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 .pm-unit{text-align:center;margin-top:2.25rem;font-size:0.85rem;letter-spacing:1.5px;color:rgba(255,255,255,0.6);text-transform:uppercase}
 .pm-unit strong{color:var(--gold-light);font-weight:700}
 @media(max-width:900px){.pm-grid{grid-template-columns:repeat(2,1fr)}.pm-hero{grid-template-columns:1fr;text-align:center;gap:1.75rem}.pm-logo{margin:0 auto;width:200px;height:200px}.pm-lead{margin-left:auto;margin-right:auto}.pm-bottom{grid-template-columns:1fr}}
-@media(max-width:600px){.pm-section{padding:3.25rem 1.1rem}.pm-grid{grid-template-columns:1fr}.pm-card{padding:1.1rem}.pm-ctas .pm-btn{flex:1;justify-content:center}.pm-ribbon-go{width:100%}}
+.pm-btn{white-space:nowrap;justify-content:center;line-height:1.2}
+.pm-btn i{font-size:1.1em}
+@media(max-width:900px){.pm-ctas{justify-content:center}}
+@media(max-width:600px){.pm-section{padding:3.25rem 1.1rem}.pm-grid{grid-template-columns:1fr}.pm-card{padding:1.1rem}.pm-ctas{width:100%}.pm-ctas .pm-btn{flex:1 1 auto;padding:0.85rem 1.1rem;font-size:0.92rem}.pm-ribbon-go{width:100%}.pm-bottom{padding:1.35rem 1.1rem;gap:1.25rem}.pm-area{flex-direction:column;text-align:center;gap:0.5rem}.pm-nri{justify-content:center;text-align:left}.pm-hero{margin-bottom:2.25rem}.pm-seo{margin-top:2.25rem}}
+@media(max-width:420px){.pm-ctas{flex-direction:column}.pm-ctas .pm-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.pm-ribbon-tag{animation:none}}
 
 .pm-seo{max-width:860px;margin:2rem auto 0;text-align:center;font-size:0.88rem;line-height:1.7;color:rgba(255,255,255,0.62)}
@@ -714,7 +733,7 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 
   <!-- Video Background -->
   <div class="hero-video-layer">
-    <video id="heroVideo" muted playsinline autoplay loop preload="auto"
+    <video id="heroVideo" muted playsinline autoplay loop preload="none"
       webkit-playsinline x-webkit-airplay="deny" disablepictureinpicture
       poster="https://res.cloudinary.com/vgv22shm/video/upload/so_0,q_auto,w_1280/v1794903697/nizhal-promoters/hero/vqlkwqm3lkoibqngbwan.jpg"
       style="transition:opacity 0.5s ease;"></video>
@@ -727,7 +746,12 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
       var base='https://res.cloudinary.com/vgv22shm/video/upload/';
       var id='v1794903697/nizhal-promoters/hero/vqlkwqm3lkoibqngbwan';
       if(small) v.poster=base+'so_0,q_auto,w_720/'+id+'.jpg';
-      v.src=base+(small?'q_auto:eco,w_720':'q_auto:good,w_1280')+',vc_h264,ac_none/'+id+'.mp4';
+      var src=base+(small?'q_auto:eco,w_720':'q_auto:good,w_1280')+',vc_h264,ac_none/'+id+'.mp4';
+      // Poster shows instantly; the video starts once the page (and listings) have had first claim on the network
+      var started=false;
+      function startVideo(){ if(started) return; started=true; v.preload='auto'; v.src=src; try{v.load();v.play().catch(function(){});}catch(e){} }
+      if(small){ window.addEventListener('load',function(){ setTimeout(startVideo,1200); }); setTimeout(startVideo,6000); }
+      else { startVideo(); }
     })();
     </script>
     <div class="hero-video-grad"></div>
@@ -979,6 +1003,7 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 <div class="fab-container">
   <a class="fab-item fab-call" href="tel:+917845840648" title="Call Sivaraman"><i class="fas fa-phone"></i></a>
   <a class="fab-item fab-whatsapp" href="https://wa.me/917845840648?text=Hello%20Nizhal%20Promoters%2C%20I%20would%20like%20to%20enquire%20about%20your%20properties." target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <button type="button" class="fab-item fab-toggle" aria-label="More social links" aria-expanded="false" onclick="var c=this.parentNode;var o=c.classList.toggle('open');this.setAttribute('aria-expanded',o)"><i class="fas fa-plus"></i></button>
   <a class="fab-item fab-youtube" href="https://youtube.com/@nizhalpromoters?si=afIVD5Wbknz0dfcq" target="_blank" rel="noopener" title="YouTube"><i class="fab fa-youtube"></i></a>
   <a class="fab-item fab-instagram" href="https://www.instagram.com/nizhal_promoters_kumbakonam?igsh=emo2MXZtMTdraTNx" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
   <a class="fab-item fab-facebook" href="https://www.facebook.com/share/18UmkQs7Tf/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -1014,9 +1039,10 @@ else{window.addEventListener('load',initAOS);}
 </script>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-         collection, onSnapshot, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+// Firebase SDK is imported dynamically (see startFirebase) so cached listings can render
+// instantly, before the ~300 KB SDK has even downloaded on a slow mobile connection.
+let initializeApp, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+    collection, onSnapshot, getDocsFromCache, query, orderBy;
 
 // Nizhal Promoters Firebase project config
 const firebaseConfig = {
@@ -1030,10 +1056,56 @@ const firebaseConfig = {
   measurementId:     "G-HY5W1CE30S"
 };
 
-const app = initializeApp(firebaseConfig);
-const db  = initializeFirestore(app, {
-  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-});
+let db = null;
+async function startFirebase() {
+  const [appMod, fsMod] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js")
+  ]);
+  ({ initializeApp } = appMod);
+  ({ initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+     collection, onSnapshot, getDocsFromCache, query, orderBy } = fsMod);
+  const app = initializeApp(firebaseConfig);
+  try {
+    db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+    });
+  } catch (e) {
+    // IndexedDB unavailable (private mode etc.) — fall back to memory cache
+    db = initializeFirestore(app, {});
+  }
+  loadListings();
+  loadStaff();
+}
+
+// ---- Instant render from last visit (localStorage snapshot, no SDK needed) ----
+const LS_KEY = 'np_listings_v1';
+function saveSnapshot(list) {
+  try {
+    const slim = list.map(l => {
+      const o = { ...l };
+      if (o.dateAdded && o.dateAdded.toDate) o.dateAdded = o.dateAdded.toDate().getTime();
+      // never store base64 photos — they would blow the 5 MB localStorage limit
+      o.images = (o.images || []).filter(u => typeof u === 'string' && !u.startsWith('data:'));
+      for (const k in o) { if (o[k] && typeof o[k] === 'object' && o[k].toDate) o[k] = o[k].toDate().getTime(); }
+      return o;
+    });
+    localStorage.setItem(LS_KEY, JSON.stringify(slim));
+  } catch (e) { /* quota / private mode — ignore */ }
+}
+function renderFromSnapshot() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list) || !list.length) return false;
+    listings = list;
+    applyFilters({ keepPage: true });
+    updateStats();
+    checkUrlParam();
+    return true;
+  } catch (e) { return false; }
+}
 
 let listings = [];
 let filtered = [];
@@ -1069,10 +1141,11 @@ function showSkeletons() {
 
 function loadListings() {
   const q = query(collection(db, 'listings'), orderBy('dateAdded', 'desc'));
+  let gotServer = false;
 
-  // STEP 1: Load from IndexedDB cache instantly (source: 'cache')
-  getDocs(q).then(snapshot => {
-    if (!snapshot.empty) {
+  // STEP 1: Firestore IndexedDB cache ONLY (getDocs() waits for the server — that was the 15 s delay)
+  getDocsFromCache(q).then(snapshot => {
+    if (!gotServer && !snapshot.empty) {
       listings = snapshot.docs.map(d => ({ id: d.data().customId || d.id, ...d.data() }));
       applyFilters({ keepPage: true });
       updateStats();
@@ -1080,15 +1153,17 @@ function loadListings() {
     }
   }).catch(() => {});
 
-  // STEP 2: Live sync from Firestore network (updates UI if data changed)
+  // STEP 2: Live sync from network (single download; updates UI if data changed)
   onSnapshot(q, (snapshot) => {
+    if (snapshot.metadata.fromCache && snapshot.empty) return; // wait for server
+    if (!snapshot.metadata.fromCache) gotServer = true;
     listings = snapshot.docs.map(d => ({ id: d.data().customId || d.id, ...d.data() }));
     applyFilters({ keepPage: true });
     updateStats();
     checkUrlParam();
+    if (!snapshot.metadata.fromCache) saveSnapshot(listings);
   }, (error) => {
     console.error('Firebase error:', error);
-    // Cache already shown in step 1, so no blank screen
     if (!listings.length) {
       document.getElementById('listingsGrid').innerHTML =
         `<div class="empty-state"><i class="fas fa-wifi"></i><h3>Slow connection</h3><p>Please refresh the page.</p></div>`;
@@ -1385,7 +1460,7 @@ function openDetail(id) {
       <button class="btn-wa" onclick="whatsappShare('${encodeURIComponent(l.title)}','${encodeURIComponent(url)}')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
     </div>`;
   document.getElementById('detailModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden'; document.body.classList.add('modal-open');
 }
 
 function renderGallery(images) {
@@ -1415,7 +1490,7 @@ function galJump(idx) {
 
 function closeDetail() {
   document.getElementById('detailModal').classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.style.overflow = ''; document.body.classList.remove('modal-open');
   document.title = 'Nizhal Promoters (Nilal Promoters) — Premium Plots & Land in Kumbakonam';
   history.replaceState(null, '', location.pathname);
   // Stop any playing YouTube video
@@ -1536,8 +1611,15 @@ document.getElementById('sortSelect').addEventListener('change', applyFilters);
 const btnSearch = document.getElementById('btnSearch');
 if(btnSearch) btnSearch.addEventListener('click', applyFilters);
 
-loadListings();
-loadStaff();
+renderFromSnapshot();
+startFirebase().catch(err => {
+  console.error('Firebase SDK failed to load:', err);
+  if (!listings.length) {
+    document.getElementById('listingsGrid').innerHTML =
+      `<div class="empty-state"><i class="fas fa-wifi"></i><h3>Slow connection</h3><p>Please refresh the page.</p></div>`;
+    document.getElementById('listingsCount').textContent = '—';
+  }
+});
 </script>
 </body>
 </html>
