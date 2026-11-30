@@ -988,10 +988,26 @@ footer{background:var(--forest);padding:3rem 2rem 1.5rem}
 <script>
 // AOS: init on full page load so fonts+images are ready (fixes first-visit blank)
 function initAOS(){
-  AOS.init({duration:700,once:true,offset:60,startEvent:'load',disable:false});
-  // iOS Safari: dispatch scroll so AOS detects in-viewport elements
+  if(typeof AOS==='undefined'){ // CDN failed: never leave content hidden
+    document.querySelectorAll('[data-aos]').forEach(function(el){el.removeAttribute('data-aos');});
+    return;
+  }
+  // NOTE: no startEvent:'load' — we are already inside/after the load event, so AOS would wait forever
+  AOS.init({duration:700,once:true,offset:60,disable:false});
   setTimeout(function(){window.dispatchEvent(new Event('scroll'));AOS.refresh();},120);
-  setTimeout(function(){AOS.refresh();},600);
+  setTimeout(function(){AOS.refreshHard();},600);
+  // Listings load later from Firebase and push sections down — recalc positions when they render
+  var grid=document.getElementById('listingsGrid'), t;
+  if(grid&&window.MutationObserver){
+    new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){AOS.refreshHard();},150);})
+      .observe(grid,{childList:true});
+  }
+  // Safety net: anything still hidden after 4s gets shown
+  setTimeout(function(){
+    document.querySelectorAll('[data-aos]:not(.aos-animate)').forEach(function(el){
+      if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('aos-animate');
+    });
+  },4000);
 }
 if(document.readyState==='complete'){initAOS();}
 else{window.addEventListener('load',initAOS);}
